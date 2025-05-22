@@ -3,6 +3,7 @@ import Register from "../pages/Register";
 import MainLayout from "../layouts/MainLayout";
 import Login from "../pages/Login";
 import CreateGroup from '../pages/CreateGroup.jsx'
+import ErrorLayout from '../layouts/ErrorLayout.jsx'
 
 const router = createBrowserRouter([
     {
@@ -49,7 +50,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "*",
-                element: <div>NotFound</div>
+                element: <ErrorLayout />
             }
         ]
     }

@@ -63,7 +63,7 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center" style={{ backgroundImage: `url(${bgFormLight})`, backgroundSize: 'cover' }}>
+        <div className="min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${bgFormLight})` }}>
             <div className="w-full max-w-md p-8 border border-gray-200 rounded-lg bg-white shadow-md">
                 <div className="flex justify-center mb-6">
                     <img src={userLogo} alt="User Logo" className="h-12 w-12 object-contain rounded-full" />

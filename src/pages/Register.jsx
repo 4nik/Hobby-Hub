@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router'
 import AuthContext from '../context/AuthContext'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGoogle } from '@fortawesome/free-brands-svg-icons'
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
+import { faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons'
 import { toast } from 'react-toastify'
 import userLogo from '../assets/user-logo.png'
 import bgFormLight from '../assets/bg-form-light.png'
@@ -119,20 +119,23 @@ const Register = () => {
                         />
                     </div>
                     
-                    <div>
+                    <div className="relative">
+                        <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <FontAwesomeIcon icon={faLock} className="text-gray-400" />
+                        </div>
                         <input
                             name="password"
                             type="password"
                             placeholder="Password"
                             required
-                            className="w-full px-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full pl-10 pr-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                     </div>
                     
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-1 bg-blue-500 hover:bg-blue-600 text-white rounded font-medium rounded-md"
+                        className="w-full py-1 bg-blue-500 hover:bg-blue-600 text-white rounded font-medium"
                     >
                         {loading ? 'Signing Up...' : 'Sign up with email'}
                     </button>

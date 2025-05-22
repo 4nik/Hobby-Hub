@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import AuthContext from './AuthContext'
-import { auth } from '../firebaase.init'
+import { auth } from '../firebase.init'
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,

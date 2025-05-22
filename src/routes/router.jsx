@@ -2,6 +2,7 @@ import { createBrowserRouter, Outlet } from "react-router";
 import Register from "../pages/Register";
 import MainLayout from "../layouts/MainLayout";
 import Login from "../pages/Login";
+import CreateGroup from '../pages/CreateGroup.jsx'
 
 const router = createBrowserRouter([
     {
@@ -22,7 +23,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "createGroup",
-                element: <div>CreateGroup</div>
+                element: <CreateGroup />
             },
             {
                 path: "myGroups",

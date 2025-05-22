@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGoogle } from '@fortawesome/free-brands-svg-icons'
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
 import { toast } from 'react-toastify'
-import logoPixel from '../assets/logo-pixel.png'
+import userLogo from '../assets/user-logo.png'
 import bgFormLight from '../assets/bg-form-light.png'
 
 const Register = () => {
@@ -75,12 +75,12 @@ const Register = () => {
              style={{ backgroundImage: `url(${bgFormLight})`, backgroundSize: 'cover' }}>
             <div className="w-full max-w-md p-8 border border-gray-200 rounded-lg bg-white shadow-md">
                 <div className="flex justify-center mb-6">
-                    <img src={logoPixel} alt="AntBlocks Logo" className="h-12 w-12 object-contain" />
+                    <img src={userLogo} alt="User Logo" className="h-12 w-12 object-contain rounded-full" />
                 </div>
                 
                 <h1 className="text-2xl font-bold text-center mb-2">Sign up</h1>
                 <p className="text-center text-gray-500 mb-6">
-                    Create a new account to get started with AntBlocks UI.
+                    Create a new account to get started with Hobby Hub.
                 </p>
                 
                 <form onSubmit={handleSignUp} className="space-y-4">

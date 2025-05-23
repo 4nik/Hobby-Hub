@@ -6,6 +6,7 @@ import CreateGroup from '../pages/CreateGroup.jsx'
 import ErrorLayout from '../layouts/ErrorLayout.jsx'
 import AllGroups from '../pages/AllGroups.jsx'
 import GroupDetails from '../pages/GroupDetails.jsx'
+import MyGroups from '../pages/MyGroups.jsx'
 import PrivateRoute from './PrivateRoute.jsx'
 
 const router = createBrowserRouter([
@@ -35,7 +36,11 @@ const router = createBrowserRouter([
             },
             {
                 path: "myGroups",
-                element: <div>MyGroups</div>
+                element: (
+                    <PrivateRoute>
+                        <MyGroups />
+                    </PrivateRoute>
+                )
             },
             {
                 path: "updateGroup/:id",

@@ -62,12 +62,12 @@ const CreateGroup = () => {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${bgFormLight})` }}>
-            <div className="w-full max-w-lg p-8 border border-gray-200 rounded-lg bg-white shadow-md">
+        <div className="min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat dark:bg-gray-900" style={{ backgroundImage: `url(${bgFormLight})` }}>
+            <div className="w-full max-w-lg p-8 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 shadow-md">
                 <div className="flex justify-center mb-6">
                     <img src={userLogo} alt="HobbyHub Logo" className="h-12 w-12 object-contain" />
                 </div>
-                <h1 className="text-2xl font-bold text-center mb-6">Create Group</h1>
+                <h1 className="text-2xl font-bold text-center mb-6 text-gray-900 dark:text-white">Create Group</h1>
                 <form onSubmit={handleCreateGroup} className="space-y-4">
                     <div>
                         <input
@@ -75,24 +75,24 @@ const CreateGroup = () => {
                             type="text"
                             required
                             placeholder="Group Name"
-                            className="w-full px-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                         />
                     </div>
                     <div>
                         <select
                             name="category"
                             required
-                            className="w-full px-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                         >
-                            <option value="">Select Category</option>
-                            <option>Drawing & Painting</option>
-                            <option>Photography</option>
-                            <option>Video Gaming</option>
-                            <option>Fishing</option>
-                            <option>Running</option>
-                            <option>Cooking</option>
-                            <option>Reading</option>
-                            <option>Writing</option>
+                            <option value="" className="text-gray-500 dark:text-gray-400">Select Category</option>
+                            <option className="text-gray-900 dark:text-white">Drawing & Painting</option>
+                            <option className="text-gray-900 dark:text-white">Photography</option>
+                            <option className="text-gray-900 dark:text-white">Video Gaming</option>
+                            <option className="text-gray-900 dark:text-white">Fishing</option>
+                            <option className="text-gray-900 dark:text-white">Running</option>
+                            <option className="text-gray-900 dark:text-white">Cooking</option>
+                            <option className="text-gray-900 dark:text-white">Reading</option>
+                            <option className="text-gray-900 dark:text-white">Writing</option>
                         </select>
                     </div>
                     <div>
@@ -101,7 +101,7 @@ const CreateGroup = () => {
                             required
                             rows="4"
                             placeholder="Description"
-                            className="w-full px-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                         ></textarea>
                     </div>
                     <div>
@@ -110,7 +110,7 @@ const CreateGroup = () => {
                             type="text"
                             required
                             placeholder="Meeting Location"
-                            className="w-full px-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                         />
                     </div>
                     <div>
@@ -119,7 +119,7 @@ const CreateGroup = () => {
                             type="number"
                             required
                             placeholder="Max Members"
-                            className="w-full px-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                         />
                     </div>
                     <div>
@@ -127,7 +127,7 @@ const CreateGroup = () => {
                             name="startDate"
                             type="date"
                             required
-                            className="w-full px-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                         />
                     </div>
                     <div>
@@ -136,7 +136,7 @@ const CreateGroup = () => {
                             type="url"
                             required
                             placeholder="Image URL"
-                            className="w-full px-4 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                         />
                     </div>
                     <div>
@@ -146,7 +146,7 @@ const CreateGroup = () => {
                             placeholder="User Name"
                             readOnly
                             value={user?.displayName || ''}
-                            className="w-full px-4 py-1 border border-gray-300 rounded bg-gray-100"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-400"
                         />
                     </div>
                     <div>
@@ -156,7 +156,7 @@ const CreateGroup = () => {
                             placeholder="User Email"
                             readOnly
                             value={user?.email || ''}
-                            className="w-full px-4 py-1 border border-gray-300 rounded bg-gray-100"
+                            className="w-full px-4 py-1 border border-gray-300 dark:border-gray-600 rounded bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-400"
                         />
                     </div>
                     <button

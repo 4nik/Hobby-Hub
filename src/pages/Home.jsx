@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { Typewriter } from 'react-simple-typewriter'
+import { Fade } from 'react-awesome-reveal'
 
 const Home = () => {
   useEffect(() => { document.title = 'Home | Hobby Hub' }, [])
@@ -67,7 +69,9 @@ const Home = () => {
           >
             <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-white px-4">
-              <h2 className="text-3xl font-bold mb-2">{slide.title}</h2>
+              <h2 className="text-3xl font-bold mb-2">
+                <Typewriter words={[slide.title]} cursor cursorStyle="|" loop={1} />
+              </h2>
               <p className="max-w-xl text-center">{slide.description}</p>
             </div>
           </div>
@@ -81,18 +85,20 @@ const Home = () => {
         ) : error ? (
           <p className="text-red-500">Error: {error}</p>
         ) : featured.length ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featured.map(group => (
-              <div key={group._id} className="border border-gray-200 rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow">
-                <img src={group.imageUrl} alt={group.groupName} className="h-48 w-full object-cover" />
-                <div className="p-4">
-                  <h3 className="text-xl font-semibold mb-1">{group.groupName}</h3>
-                  <p className="text-gray-600 mb-2">{group.hobbyCategory}</p>
-                  <Link to={`/group/${group._id}`} className="text-blue-500 hover:underline">See More</Link>
+          <Fade cascade damping={0.1}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featured.map(group => (
+                <div key={group._id} className="border border-gray-200 rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow">
+                  <img src={group.imageUrl} alt={group.groupName} className="h-48 w-full object-cover" />
+                  <div className="p-4">
+                    <h3 className="text-xl font-semibold mb-1">{group.groupName}</h3>
+                    <p className="text-gray-600 mb-2">{group.hobbyCategory}</p>
+                    <Link to={`/group/${group._id}`} className="text-blue-500 hover:underline">See More</Link>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </Fade>
         ) : (
           <p>No featured groups available.</p>
         )}

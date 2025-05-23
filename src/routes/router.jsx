@@ -3,6 +3,7 @@ import Register from "../pages/Register";
 import MainLayout from "../layouts/MainLayout";
 import Login from "../pages/Login";
 import CreateGroup from '../pages/CreateGroup.jsx'
+import Home from '../pages/Home.jsx'
 import ErrorLayout from '../layouts/ErrorLayout.jsx'
 import AllGroups from '../pages/AllGroups.jsx'
 import GroupDetails from '../pages/GroupDetails.jsx'
@@ -17,7 +18,7 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <div>Home</div>
+                element: <Home />
             },
             {
                 path: "groups",

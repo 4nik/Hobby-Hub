@@ -10,7 +10,7 @@ const AllGroups = () => {
   useEffect(() => {
     const fetchGroups = async () => {
       try {
-        const res = await fetch('http://localhost:3001/groups')
+        const res = await fetch('https://hobby-hub-server-side-five.vercel.app/groups')
         if (!res.ok) throw new Error(`Error: ${res.status}`)
         const data = await res.json()
         setGroups(data)

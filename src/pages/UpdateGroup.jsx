@@ -30,7 +30,7 @@ const UpdateGroup = () => {
   useEffect(() => {
     const fetchGroup = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/groups/${id}`)
+        const res = await fetch(`https://hobby-hub-server-side-five.vercel.app/groups/${id}`)
         if (!res.ok) throw new Error(`Error: ${res.status}`)
         const data = await res.json()
         setForm({
@@ -60,7 +60,7 @@ const UpdateGroup = () => {
     e.preventDefault()
     setUpdating(true)
     try {
-      const res = await fetch(`http://localhost:3001/groups/${id}`, {
+      const res = await fetch(`https://hobby-hub-server-side-five.vercel.app/groups/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

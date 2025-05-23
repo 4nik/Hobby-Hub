@@ -16,7 +16,7 @@ const MyGroups = () => {
     const fetchMyGroups = async () => {
       if (!user) return
       try {
-        const res = await fetch(`http://localhost:3001/mygroups?email=${encodeURIComponent(user.email)}`)
+        const res = await fetch(`https://hobby-hub-server-side-five.vercel.app/mygroups?email=${encodeURIComponent(user.email)}`)
         if (!res.ok) throw new Error(`Error: ${res.status}`)
         const data = await res.json()
         setGroups(data)
@@ -32,7 +32,7 @@ const MyGroups = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this group?')) return
     try {
-      const res = await fetch(`http://localhost:3001/groups/${id}`, {
+      const res = await fetch(`https://hobby-hub-server-side-five.vercel.app/groups/${id}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userEmail: user.email })

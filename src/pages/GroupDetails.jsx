@@ -18,7 +18,7 @@ const GroupDetails = () => {
   useEffect(() => {
     const fetchGroup = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/groups/${id}`)
+        const res = await fetch(`https://hobby-hub-server-side-five.vercel.app/groups/${id}`)
         if (!res.ok) throw new Error(`Error: ${res.status}`)
         const data = await res.json()
         setGroup(data)
@@ -37,6 +37,7 @@ const GroupDetails = () => {
 
   const isMember = user && group.members?.some(m => m.userEmail === user.email)
   const isFull = group.members && group.members.length >= group.maxMembers
+  const isExpired = new Date(group.startDate) < new Date()
 
   const handleJoin = async () => {
     if (!user) {
@@ -46,7 +47,7 @@ const GroupDetails = () => {
     }
     setJoining(true)
     try {
-      const res = await fetch(`http://localhost:3001/groups/${id}/join`, {
+      const res = await fetch(`https://hobby-hub-server-side-five.vercel.app/groups/${id}/join`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userName: user.displayName, userEmail: user.email })
@@ -88,17 +89,21 @@ const GroupDetails = () => {
             ))}
           </ul>
         </div>
-        <button
-          onClick={handleJoin}
-          disabled={joining || isMember || isFull}
-          className={`px-4 py-2 rounded text-white ${isMember
-            ? 'bg-green-500'
-            : isFull
-              ? 'bg-gray-500 cursor-not-allowed'
-              : 'bg-blue-500 hover:bg-blue-600'} ${joining && 'opacity-50'}`}
-        >
-          {isMember ? 'Joined' : isFull ? 'Full' : joining ? 'Joining...' : 'Join Group'}
-        </button>
+        {isExpired ? (
+          <p className="text-red-500 font-semibold mb-4">This group is no longer active.</p>
+        ) : (
+          <button
+            onClick={handleJoin}
+            disabled={joining || isMember || isFull}
+            className={`px-4 py-2 rounded text-white ${isMember
+              ? 'bg-green-500'
+              : isFull
+                ? 'bg-gray-500 cursor-not-allowed'
+                : 'bg-blue-500 hover:bg-blue-600'} ${joining && 'opacity-50'}`}
+          >
+            {isMember ? 'Joined' : isFull ? 'Full' : joining ? 'Joining...' : 'Join Group'}
+          </button>
+        )}
         <Link to="/groups" className="inline-block ml-4 text-blue-500 hover:underline">
           Back to All Groups
         </Link>

@@ -31,7 +31,7 @@ const CreateGroup = () => {
             userEmail: user?.email || ''
         }
         try {
-            const response = await fetch('http://localhost:3001/groups', {
+            const response = await fetch('https://hobby-hub-server-side-five.vercel.app/groups', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

@@ -30,10 +30,35 @@ const CreateGroup = () => {
             userName: user?.displayName || '',
             userEmail: user?.email || ''
         }
-        // TODO: send 'data' to backend API
-        toast.success('Group created successfully!')
-        navigate('/myGroups')
-        setLoading(false)
+        try {
+            const response = await fetch('http://localhost:3001/groups', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    groupName: data.groupName,
+                    hobbyCategory: data.category,
+                    description: data.description,
+                    meetingLocation: data.location,
+                    maxMembers: data.maxMembers,
+                    startDate: data.startDate,
+                    imageUrl: data.imageURL,
+                    userName: data.userName,
+                    userEmail: data.userEmail
+                })
+            })
+            const result = await response.json()
+            if (response.ok) {
+                toast.success(result.message)
+                navigate('/myGroups')
+            } else {
+                toast.error(result.error || 'Failed to create group')
+            }
+        } catch (error) {
+            console.error(error)
+            toast.error('Failed to create group')
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (

@@ -8,6 +8,7 @@ import AllGroups from '../pages/AllGroups.jsx'
 import GroupDetails from '../pages/GroupDetails.jsx'
 import MyGroups from '../pages/MyGroups.jsx'
 import PrivateRoute from './PrivateRoute.jsx'
+import UpdateGroup from '../pages/UpdateGroup.jsx'
 
 const router = createBrowserRouter([
     {
@@ -44,7 +45,11 @@ const router = createBrowserRouter([
             },
             {
                 path: "updateGroup/:id",
-                element: <div>UpdateGroup</div>
+                element: (
+                    <PrivateRoute>
+                        <UpdateGroup />
+                    </PrivateRoute>
+                )
             },
             {
                 path: "auth",

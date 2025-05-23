@@ -5,6 +5,8 @@ import Login from "../pages/Login";
 import CreateGroup from '../pages/CreateGroup.jsx'
 import ErrorLayout from '../layouts/ErrorLayout.jsx'
 import AllGroups from '../pages/AllGroups.jsx'
+import GroupDetails from '../pages/GroupDetails.jsx'
+import PrivateRoute from './PrivateRoute.jsx'
 
 const router = createBrowserRouter([
     {
@@ -21,7 +23,11 @@ const router = createBrowserRouter([
             },
             {
                 path: "group/:id",
-                element: <div>GroupDetails</div>
+                element: (
+                    <PrivateRoute>
+                        <GroupDetails />
+                    </PrivateRoute>
+                )
             },
             {
                 path: "createGroup",
